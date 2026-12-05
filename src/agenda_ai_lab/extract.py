@@ -30,14 +30,7 @@ class PedidoAgendamento(BaseModel):
 
 
 def resolver_data(ext: ExtracaoLLM, hoje: date) -> date | None:
-    """Código determinístico: transforma a referência extraída em data."""
-    if ext.relativo == "hoje":
-        return hoje
-    if ext.relativo == "amanha":
-        return hoje + timedelta(days=1)
-    if ext.dia_semana:
-        alvo = DIAS.index(ext.dia_semana)
-        return hoje + timedelta(days=(alvo - hoje.weekday()) % 7 or 7)
+    """Código determinístico. Em conflito, vence o sinal mais específico."""
     if ext.dia_do_mes:
         ano, mes = hoje.year, hoje.month
         if ext.dia_do_mes < hoje.day:  # dia que já passou -> mês que vem
@@ -46,6 +39,13 @@ def resolver_data(ext: ExtracaoLLM, hoje: date) -> date | None:
             return date(ano, mes, ext.dia_do_mes)
         except ValueError:  # ex.: dia 31 em fevereiro
             return None
+    if ext.dia_semana:
+        alvo = DIAS.index(ext.dia_semana)
+        return hoje + timedelta(days=(alvo - hoje.weekday()) % 7 or 7)
+    if ext.relativo == "hoje":
+        return hoje
+    if ext.relativo == "amanha":
+        return hoje + timedelta(days=1)
     return None
 
 
@@ -78,6 +78,8 @@ def extrair_pedido(mensagem: str, hoje: date | None = None) -> PedidoAgendamento
     )
     print(f"[tokens] in={resp.prompt_eval_count} out={resp.eval_count}", file=sys.stderr)
     ext = ExtracaoLLM.model_validate_json(resp.message.content)
+    print(f"[llm] {ext.model_dump_json()}", file=sys.stderr)
+    
     return PedidoAgendamento(
         servico=ext.servico,
         data=resolver_data(ext, hoje),
