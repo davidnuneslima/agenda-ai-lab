@@ -1,0 +1,18 @@
+[
+  {"id": "sexta-com-nome", "hoje": "2026-12-05", "mensagem": "oi, queria fazer as unhas sexta às 15h, sou a Carla",
+   "esperado": {"servico": "unha", "data": "2026-12-11", "horario": "15:00", "nome_cliente": "Carla"}},
+  {"id": "pergunta-sem-data", "hoje": "2026-12-05", "mensagem": "tem horário pra sobrancelha?",
+   "esperado": {"servico": "sobrancelha", "data": null, "horario": null, "nome_cliente": null}},
+  {"id": "amanha-periodo-vago", "hoje": "2026-12-05", "mensagem": "quero fazer cílios amanhã de manhã",
+   "esperado": {"servico": "cilios", "data": "2026-12-06", "horario": null, "nome_cliente": null}},
+  {"id": "servico-fora-catalogo", "hoje": "2026-12-05", "mensagem": "quero cortar o cabelo",
+   "esperado": {"servico": "outro", "data": null, "horario": null, "nome_cliente": null}},
+  {"id": "dia-do-mes", "hoje": "2026-12-05", "mensagem": "Boa tarde! Sou a Juliana, quero design de sobrancelha dia 18 às 10h30",
+   "esperado": {"servico": "sobrancelha", "data": "2026-12-18", "horario": "10:30", "nome_cliente": "Juliana"}},
+  {"id": "segunda-que-vem", "hoje": "2026-12-05", "mensagem": "limpeza de pele na segunda que vem, umas 9 da manhã",
+   "esperado": {"servico": "estetica", "data": "2026-12-07", "horario": "09:00", "nome_cliente": null}},
+  {"id": "sinonimo-servico", "hoje": "2026-12-05", "mensagem": "manicure e pedicure quarta 14h",
+   "esperado": {"servico": "unha", "data": "2026-12-09", "horario": "14:00", "nome_cliente": null}},
+  {"id": "hoje-encaixe", "hoje": "2026-12-05", "mensagem": "Oi, aqui é a Bia. Dá pra encaixar uma extensão de cílios hoje às 17h?",
+   "esperado": {"servico": "cilios", "data": "2026-12-05", "horario": "17:00", "nome_cliente": "Bia"}}
+]
